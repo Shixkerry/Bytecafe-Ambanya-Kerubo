@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Part 11 – Debug Clinic</title>
   <meta charset="UTF-8">
+  <title>Part 11 – Debug Clinic</title>
   <!--
     This page contains 10 deliberate bugs (HTML and CSS) plus 1 best-practice
     problem in the <head>.
@@ -18,19 +18,19 @@
   -->
   <style>
     body {
-      font-family: Arial, sans-serif
+      font-family: Arial, sans-serif;
       background-color: #f2f2f2;
     }
 
     h1 {
-      colour: darkblue;
+      color: darkblue;
     }
 
     h2 {
-      text-transform: upper-case;
+      text-transform: uppercase;
     }
 
-    ol.books li::marker {
+    ul.books li::marker {
       content: "★ ";
       color: orange;
     }
@@ -43,7 +43,7 @@
     form {
       display: grid;
       grid-template-columns: 1fr 2fr;
-      gap: 12 px;
+      gap: 12px;
       max-width: 500px;
     }
 
@@ -57,15 +57,15 @@
       grid-column: 2 / 3;
     }
 
-    button:hoover {
+    button:hover {
       background-color: deepskyblue;
     }
 
-    #Contact {
+    #contact {
       border: 1px solid #ccc;
       padding: 1rem;
     }
-  <style>
+  </style>
 </head>
 <body>
   <h1>Debug Clinic</h1>
@@ -79,7 +79,7 @@
 
   <h2>Featured</h2>
   <div class="card">
-    <h3 class="card-tittle">Learning Grid Layout</h3>
+    <h3 class="card-title">Learning Grid Layout</h3>
     <p>Two-dimensional layouts made simple.</p>
   </div>
 
@@ -88,7 +88,7 @@
     <label for="fullname">Name</label>
     <input id="fullname" type="text">
 
-    <label for="mail">Email</label>
+    <label for="email">Email</label>
     <input id="email" type="email">
 
     <button>Send</button>

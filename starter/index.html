@@ -23,6 +23,9 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        Dark theme
+      </button>
     </header>
 
     <!-- ================= HERO ================= -->
@@ -126,28 +129,44 @@
         </table>
       </section>
 
-      <!-- ================= EVENTS (list) ================= -->
-      <section id="events" class="events">
-        <h2>Upcoming Events</h2>
-        <ol class="event-list">
-          <li>
-            <strong>Monday</strong> – Beginners' HTML &amp; CSS Clinic
-            <span class="tag">Free</span>
-          </li>
-          <li><strong>Wednesday</strong> – JavaScript Study Group</li>
-          <li>
-            <strong>Friday</strong> – Hackathon Warm-up Night
-            <span class="tag">Members</span>
-          </li>
-          <li><strong>Saturday</strong> – Open Mic: Demo Your Project</li>
-        </ol>
-        <h3>Why students love us</h3>
-        <ul class="feature-list">
-          <li>Fast Wi-Fi and plenty of power sockets</li>
-          <li>Quiet study zone upstairs</li>
-          <li>10% discount with a valid student ID</li>
-        </ul>
-      </section>
+      <!-- ================= EVENTS & OPENING HOURS ================= -->
+      <div class="events-layout">
+        <section id="events" class="events">
+          <h2>Upcoming Events</h2>
+          <ol class="event-list">
+            <li>
+              <strong>Monday</strong> – Beginners' HTML &amp; CSS Clinic
+              <span class="tag">Free</span>
+            </li>
+            <li><strong>Wednesday</strong> – JavaScript Study Group</li>
+            <li>
+              <strong>Friday</strong> – Hackathon Warm-up Night
+              <span class="tag">Members</span>
+            </li>
+            <li><strong>Saturday</strong> – Open Mic: Demo Your Project</li>
+          </ol>
+          <h3>Why students love us</h3>
+          <ul class="feature-list">
+            <li>Fast Wi-Fi and plenty of power sockets</li>
+            <li>Quiet study zone upstairs</li>
+            <li>10% discount with a valid student ID</li>
+          </ul>
+        </section>
+
+        <aside class="opening-hours" aria-labelledby="opening-hours-title">
+          <h2 id="opening-hours-title">Opening Hours</h2>
+          <dl>
+            <div>
+              <dt>Monday–Saturday</dt>
+              <dd>7:00 am–9:00 pm</dd>
+            </div>
+            <div>
+              <dt>Sunday</dt>
+              <dd>Closed</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
 
       <!-- ================= CONTACT (form) ================= -->
       <section id="contact" class="contact">
@@ -185,5 +204,20 @@
       <p>&copy; 2026 The Byte Café · Student Centre, Ground Floor</p>
       <p>Open Mon–Sat, 7:00 am – 9:00 pm</p>
     </footer>
+    <script>
+      const themeToggle = document.querySelector(".theme-toggle");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+      let isDark = prefersDark.matches;
+
+      function setTheme(dark) {
+        isDark = dark;
+        document.body.classList.toggle("dark", dark);
+        document.documentElement.classList.toggle("theme-light", !dark);
+        themeToggle.setAttribute("aria-pressed", String(dark));
+      }
+
+      setTheme(isDark);
+      themeToggle.addEventListener("click", () => setTheme(!isDark));
+    </script>
   </body>
 </html>
