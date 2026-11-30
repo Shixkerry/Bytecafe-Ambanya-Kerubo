@@ -126,9 +126,9 @@ a:active {
   display: flex;
   align-items: center;
   list-style: none;
-  gap:1 rem;
-  margin:0;
-  padding:0;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
 }
 
 /* Styles navigation links as rounded buttons */
