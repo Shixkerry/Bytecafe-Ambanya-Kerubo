@@ -9,18 +9,18 @@
 // 2a. Format a price in shillings: 1250 -> "KSh 1,250"
 //     Hint: a template literal and (1250).toLocaleString('en-KE') gives "1,250"
 export function formatPrice(amount) {
-  return `KSh ${amount.toLocaleString('en-KE')}`;
+  return `KSh ${amount.toLocaleString("en-KE")}`;
 }
 
 // 2b. Greeting for an hour of the day (0–23)
 //     0–11 "Good morning", 12–16 "Good afternoon", 17–23 "Good evening"
 export function greeting(hour) {
   if (hour < 12) {
-    return 'Good morning';
+    return "Good morning";
   } else if (hour < 17) {
-    return 'Good afternoon';
+    return "Good afternoon";
   }
-  return 'Good evening';
+  return "Good evening";
 }
 
 // 2c. Is the café open? Open Monday–Saturday (day 1–6), 7:00 to 20:59.
@@ -33,7 +33,7 @@ export function isOpen(day, hour) {
 // 2d. Keep only the items of one category; 'all' keeps everything
 //     Hint: items.filter(...)
 export function filterByCategory(items, category) {
-  if (category === 'all') {
+  if (category === "all") {
     return items;
   }
   return items.filter((item) => item.category === category);
@@ -43,9 +43,11 @@ export function filterByCategory(items, category) {
 //     Hint: trim(), toLowerCase(), includes()
 export function searchItems(items, text) {
   const query = text.trim().toLowerCase();
-  return items.filter((item) =>
-    item.name.toLowerCase().includes(query) ||
-    item.description.toLowerCase().includes(query));
+  return items.filter(
+    (item) =>
+      item.name.toLowerCase().includes(query) ||
+      item.description.toLowerCase().includes(query),
+  );
 }
 
 // 2f. Total of an order. An order is an array of { id, name, price, qty }
@@ -67,9 +69,13 @@ export function addToOrder(order, item) {
   const existing = order.find((line) => line.id === item.id);
   if (existing) {
     return order.map((line) =>
-      line.id === item.id ? { ...line, qty: line.qty + 1 } : line);
+      line.id === item.id ? { ...line, qty: line.qty + 1 } : line,
+    );
   }
-  return [...order, { id: item.id, name: item.name, price: item.price, qty: 1 }];
+  return [
+    ...order,
+    { id: item.id, name: item.name, price: item.price, qty: 1 },
+  ];
 }
 
 // 2i. Remove a whole line from an order (by id) and return a NEW array

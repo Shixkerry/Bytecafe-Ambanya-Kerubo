@@ -26,12 +26,22 @@ console.log("main.js is running"); // PART 0: check the console
 // ---------------------------------------------------------------------
 const now = new Date();
 
-// 3a. Put the current year into <span id="year"> in the footer
+// Shows the current year in the footer.
+document.querySelector("#year").textContent = now.getFullYear();
 
-// 3b. Put greeting(hour) + "!" into <p id="greeting"> (hour = now.getHours())
+// Greets the visitor according to their local time.
+document.querySelector("#greeting").textContent =
+  `${greeting(now.getHours())}!`;
 
-// 3c. Use isOpen(day, hour) to fill <p id="open-status">:
-//     "Open now" + class is-open, or "Closed – see you soon" + class is-closed
+// Displays the café's current opening status and its matching style.
+const openStatus = document.querySelector("#open-status");
+if (isOpen(now.getDay(), now.getHours())) {
+  openStatus.textContent = "Open now";
+  openStatus.classList.add("is-open");
+} else {
+  openStatus.textContent = "Closed – see you soon";
+  openStatus.classList.add("is-closed");
+}
 
 // ---------------------------------------------------------------------
 // Application state: the data the page is drawn from
@@ -39,7 +49,7 @@ const now = new Date();
 let menu = menuData; // PART 8: change to  let menu = [];
 let category = "all"; // the active filter button
 let searchText = ""; // what is typed in the search box
-let order = []; // PART 6: change to  let order = loadOrder();
+let order = loadOrder();
 
 // ---------------------------------------------------------------------
 // PART 4 – Render the menu: create one table row per item
@@ -54,9 +64,26 @@ function createRow(item) {
   const name = document.createElement("td");
   name.textContent = item.name;
 
-  // TODO 4a: description, size, price (with class "num") and the Add button cell
+  const description = document.createElement("td");
+  description.textContent = item.description;
 
-  tr.append(name); // TODO 4a: append all five cells
+  const size = document.createElement("td");
+  size.textContent = item.size;
+
+  const price = document.createElement("td");
+  price.textContent = item.price;
+  price.classList.add("num");
+
+  const action = document.createElement("td");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "add-btn";
+  button.textContent = "Add";
+  button.dataset.id = item.id;
+  button.setAttribute("aria-label", `Add ${item.name} to your order`);
+  action.append(button);
+
+  tr.append(name, description, size, price, action);
   return tr;
 }
 
@@ -64,7 +91,10 @@ function createRow(item) {
 function renderMenu() {
   const visible = menu; // PART 5: filter by category and search text
 
-  // TODO 4b
+  menuBody.replaceChildren();
+  for (const item of visible) {
+    menuBody.append(createRow(item));
+  }
 
   // TODO 5c: update menuStatus ("Showing 4 of 12 items" / "No items match your search.")
 }
@@ -82,7 +112,23 @@ function renderMenu() {
 const orderList = document.querySelector("#order-list");
 const orderEmpty = document.querySelector("#order-empty");
 
-// 6a. ONE click listener on menuBody for every Add button
+// Handles every Add button, including ones created again when the menu renders.
+menuBody.addEventListener("click", (event) => {
+  const button =
+    event.target instanceof Element ? event.target.closest(".add-btn") : null;
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+  const item = menu.find((menuItem) => menuItem.id === id);
+  if (!item) {
+    console.error(`No menu item found for id ${id}.`);
+    return;
+  }
+
+  order = addToOrder(order, item);
+  saveOrder();
+  renderOrder();
+});
 
 // 6b. Draw the order (given – read it carefully, you will be asked about it)
 function renderOrder() {
@@ -105,9 +151,33 @@ function renderOrder() {
   document.querySelector("#order-count").textContent = countItems(order);
 }
 
-// 6c. Remove buttons (delegation on orderList) and the "Clear order" button
+// Delegates remove actions and keeps the clear button in sync with storage.
+orderList.addEventListener("click", (event) => {
+  const button =
+    event.target instanceof Element ? event.target.closest(".remove-btn") : null;
+  if (!button) return;
 
-// 6d. saveOrder() and loadOrder() with localStorage
+  order = removeFromOrder(order, Number(button.dataset.id));
+  saveOrder();
+  renderOrder();
+});
+
+document.querySelector("#clear-order").addEventListener("click", () => {
+  order = [];
+  saveOrder();
+  renderOrder();
+});
+
+// Stores the order as JSON because localStorage only accepts strings.
+function saveOrder() {
+  localStorage.setItem("byteCafeOrder", JSON.stringify(order));
+}
+
+// Restores the saved order or starts with an empty one.
+function loadOrder() {
+  const saved = localStorage.getItem("byteCafeOrder");
+  return saved ? JSON.parse(saved) : [];
+}
 
 // ---------------------------------------------------------------------
 // PART 7 – Form validation with the Constraint Validation API
