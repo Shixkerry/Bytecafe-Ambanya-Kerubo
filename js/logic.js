@@ -82,3 +82,17 @@ export function addToOrder(order, item) {
 export function removeFromOrder(order, id) {
   return order.filter((line) => line.id !== id);
 }
+
+// Increase one order line without changing the original order array.
+export function increaseQty(order, id) {
+  return order.map((line) =>
+    line.id === id ? { ...line, qty: line.qty + 1 } : line,
+  );
+}
+
+// Decrease one order line, removing it when its quantity reaches zero.
+export function decreaseQty(order, id) {
+  return order
+    .map((line) => (line.id === id ? { ...line, qty: line.qty - 1 } : line))
+    .filter((line) => line.qty > 0);
+}

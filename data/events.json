@@ -1,0 +1,6 @@
+[
+  { "day": "Monday", "title": "Beginners' HTML & CSS Clinic", "tag": "Free" },
+  { "day": "Wednesday", "title": "JavaScript Study Group" },
+  { "day": "Friday", "title": "Hackathon Warm-up Night", "tag": "Members" },
+  { "day": "Saturday", "title": "Open Mic: Demo Your Project" }
+]
